@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Half-Life Spectroscope — Cyclotron Containment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <header id="hud-top">
+      <div class="hud-group">
+        <span class="hud-label">LEVEL</span>
+        <span id="hud-level" class="hud-value">1 / 2</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">LOCKS MATCHED</span>
+        <span id="hud-locks" class="hud-value">0 / 2</span>
+      </div>
+      <div class="hud-group pressure-group">
+        <span class="hud-label">CENTRAL PRESSURE</span>
+        <div class="pressure-bar-wrap">
+          <div id="hud-pressure-bar" class="pressure-bar"></div>
+          <div class="redline-marker" title="Critical Redline"></div>
+        </div>
+        <span id="hud-pressure-text" class="hud-value">0%</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">HALF-LIFE TIMER</span>
+        <span id="hud-timer" class="hud-value">00.0s</span>
+      </div>
+      <button id="btn-restart" type="button" title="Instant Restart (R)">↻ Restart [R]</button>
+    </header>
+
+    <div id="top-hint-banner" class="top-hint-banner">
+      <strong>HOW TO PLAY:</strong>
+      <span id="top-hint-text">1. Move (WASD/Arrows) to a Rig (R1/R2) → 2. Aim Mouse at a Lock &amp; tune nm (Q/E or Wheel) → 3. Hold Space/Click to Seal!</span>
+    </div>
+
+    <main id="canvas-wrap">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h1 id="overlay-title">HALF-LIFE SPECTROSCOPE</h1>
+          <p id="overlay-subtitle"></p>
+          <div id="overlay-stats" class="overlay-stats"></div>
+          <div class="overlay-actions">
+            <button id="btn-primary" type="button">Continue</button>
+            <button id="btn-secondary" type="button" class="secondary">Restart Level [R]</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="mobile-controls" class="mobile-controls">
+      <div class="dpad">
+        <button type="button" class="touch-btn" data-key="ArrowUp">▲</button>
+        <div class="dpad-mid">
+          <button type="button" class="touch-btn" data-key="ArrowLeft">◀</button>
+          <button type="button" class="touch-btn" data-key="ArrowDown">▼</button>
+          <button type="button" class="touch-btn" data-key="ArrowRight">▶</button>
+        </div>
+      </div>
+      <div class="touch-actions">
+        <div class="tune-row">
+          <button type="button" class="touch-btn" data-key="KeyQ">- nm</button>
+          <button type="button" class="touch-btn" data-key="KeyE">+ nm</button>
+        </div>
+        <button type="button" class="touch-btn fire-btn" data-key="Space">HOLD TO SEAL</button>
+      </div>
+    </div>
+
+    <footer id="hud-bottom">
+      <div class="controls-hint">
+        <span><strong>WASD / Arrows</strong> Move</span>
+        <span><strong>Mouse</strong> Aim Spectroscope</span>
+        <span><strong>Q / E</strong> Tune Wavelength</span>
+        <span><strong>Space / Click</strong> Lock &amp; Disperse</span>
+        <span><strong>R</strong> Instant Restart</span>
+      </div>
+      <div id="hud-status" class="status-pill">ALIGN SPECTROSCOPE TO ELEMENTAL LOCK</div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
